@@ -11,3 +11,5 @@ const box=document.querySelector('.lightbox');if(box){const img=box.querySelecto
 const map=document.querySelector('[data-map-load]');map?.addEventListener('click',()=>{const iframe=map.closest('.map-shell')?.querySelector('iframe');if(!iframe)return;iframe.src=map.dataset.mapSrc;iframe.hidden=false;map.parentElement.hidden=true});
 const v=document.querySelector('.hero-video');if(v){v.addEventListener('error',()=>{v.style.display='none'},true)}
 })();
+
+(()=>{const m=document.querySelector('.mk-media');if(!m)return;const v=m.querySelector('video');const finish=()=>m.classList.remove('playing');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.addEventListener('playing',()=>m.classList.add('playing'));v.addEventListener('ended',finish);v.addEventListener('error',finish);v.play().catch(finish);})();
